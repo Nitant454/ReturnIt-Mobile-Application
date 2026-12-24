@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:returnit/constants/app_colors.dart';
 import 'package:returnit/pages/splashscreen_page.dart';
 
 class MyApp extends StatelessWidget {
@@ -8,6 +9,10 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        fontFamily: 'DMSans',
+        scaffoldBackgroundColor: AppColors.background,
+      ),
       home: SplashscreenPage(),
     );
   }
