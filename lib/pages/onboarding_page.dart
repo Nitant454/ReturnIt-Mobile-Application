@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:returnit/constants/app_colors.dart';
 import 'package:returnit/model/onboarding_model.dart';
 import 'package:returnit/pages/login_page.dart';
+import 'package:returnit/theme/app_colors.dart';
 import 'package:returnit/widgets/onboarding_indicator_widget.dart';
 import 'package:returnit/widgets/onboarding_slide_widget.dart';
 import 'package:returnit/widgets/primary_button_widget.dart';

@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:returnit/constants/app_colors.dart';
+import 'package:returnit/theme/app_colors.dart';
 
 class AuthHeader extends StatelessWidget {
   final String welcomeText;
