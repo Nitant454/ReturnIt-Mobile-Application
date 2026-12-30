@@ -1,10 +1,9 @@
 import 'dart:async';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:lottie/lottie.dart';
-import 'package:returnit/constants/app_colors.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:returnit/pages/onboarding_page.dart';
+import 'package:returnit/theme/app_colors.dart';
 
 class SplashscreenPage extends StatefulWidget {
   const SplashscreenPage({super.key});
@@ -27,20 +26,14 @@ class _SplashscreenPageState extends State<SplashscreenPage> {
         systemNavigationBarIconBrightness: Brightness.dark,
       ),
     );
+    _navigationTimer = Timer(const Duration(seconds: 5), () {
+      if (!mounted) return;
 
-    _navigationTimer = Timer(
-      const Duration(seconds: 5),
-      () {
-        if (!mounted) return;
-
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(
-            builder: (context) => const OnboardingPage(),
-          ),
-        );
-      },
-    );
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) => const OnboardingPage()),
+      );
+    });
   }
 
   @override
@@ -53,333 +46,120 @@ class _SplashscreenPageState extends State<SplashscreenPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
-
       body: SafeArea(
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-
-            final double screenWidth = constraints.maxWidth;
-            final double screenHeight = constraints.maxHeight;
-
-            return Stack(
-              children: [
-
-                Positioned(
-                  left: screenWidth * 0.14,
-                  top: screenHeight * 0.13,
-                  child: Transform.rotate(
-                    angle: -0.16,
-                    child: const _FloatingCard(
-                      label: 'FOUND',
-                      icon: Icons.backpack_rounded,
-                      backgroundColor: Color(0xFFD9939A),
-                      labelColor: Color(0xFFC9F45B),
-                      iconColor: Colors.black,
-                      width: 115,
-                      height: 115,
-                    ),
-                  ),
+        child: SizedBox(
+          width: double.infinity,
+          child: Column(
+            children: [
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(24, 24, 24, 0),
+                  child: FittedBox(child: _orbit()),
                 ),
-
-                Positioned(
-                  right: screenWidth * 0.14,
-                  top: screenHeight * 0.21,
-                  child: Transform.rotate(
-                    angle: 0.13,
-                    child: const _FloatingCard(
-                      label: 'LOST',
-                      icon: Icons.search_rounded,
-                      backgroundColor: Colors.black,
-                      labelColor: Color(0xFFFF6545),
-                      iconColor: Colors.white,
-                      width: 105,
-                      height: 105,
-                    ),
-                  ),
-                ),
-
-                Positioned(
-                  right: screenWidth * 0.17,
-                  top: screenHeight * 0.10,
-                  child: Container(
-                    width: 48,
-                    height: 48,
-                    decoration: BoxDecoration(
-                      color: AppColors.green,
-                      shape: BoxShape.circle,
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.10),
-                          blurRadius: 12,
-                          offset: const Offset(0, 5),
-                        ),
-                      ],
-                    ),
-                    child: const Icon(
-                      Icons.check_rounded,
-                      color: Colors.black,
-                      size: 27,
-                    ),
-                  ),
-                ),
-
-                Positioned(
-                  top: screenHeight * 0.39,
-                  left: 0,
-                  right: 0,
-                  child: Center(
-                    child: Container(
-                      width: 116,
-                      height: 116,
-                      decoration: BoxDecoration(
-                        color: AppColors.navy,
-                        shape: BoxShape.circle,
-                        border: Border.all(
-                          color: Colors.white,
-                          width: 5,
-                        ),
-                        boxShadow: [
-                          BoxShadow(
-                            color: AppColors.navy.withValues(alpha: 0.20),
-                            blurRadius: 18,
-                            offset: const Offset(0, 8),
-                          ),
-                        ],
-                      ),
-
-                      child: Stack(
-                        alignment: Alignment.center,
-                        children: [
-
-                          Transform.rotate(
-                            angle: -0.55,
-                            child: const Icon(
-                              Icons.sell_rounded,
-                              color: AppColors.orange,
-                              size: 57,
-                            ),
-                          ),
-
-                          Positioned(
-                            top: 19,
-                            right: 18,
-                            child: Container(
-                              width: 10,
-                              height: 10,
-                              decoration: const BoxDecoration(
-                                color: AppColors.green,
-                                shape: BoxShape.circle,
-                              ),
-                            ),
-                          ),
-
-                          const Positioned(
-                            bottom: 19,
-                            right: 23,
-                            child: Icon(
-                              Icons.refresh_rounded,
-                              color: Color(0xFF73C7DC),
-                              size: 28,
-                            ),
-                          ),
-                        ],
+              ),
+              const SizedBox(height: 20),
+              const Text(
+                'RETURNIT',
+                style: TextStyle(fontSize: 32, fontWeight: FontWeight.w900),
+              ),
+              const SizedBox(height: 6),
+              const Text.rich(
+                TextSpan(
+                  style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800),
+                  children: [
+                    TextSpan(text: 'Lost it? '),
+                    TextSpan(
+                      text: 'Return it.',
+                      style: TextStyle(
+                        fontFamily: 'DMSerifDisplay',
+                        fontStyle: FontStyle.italic,
+                        fontWeight: FontWeight.w400,
+                        color: AppColors.orange,
                       ),
                     ),
-                  ),
+                  ],
                 ),
-
-                Positioned(
-                  top: screenHeight * 0.59,
-                  left: 0,
-                  right: 0,
-                  child: Center(
-                    child: Text(
-                      'RETURNIT',
-                      style: GoogleFonts.dmSans(
-                        fontSize: 25,
-                        fontWeight: FontWeight.w900,
-                        color: Colors.black,
-                        letterSpacing: -0.7,
-                      ),
+              ),
+              const SizedBox(height: 40),
+              ClipRect(
+                child: SizedBox(
+                  width: 200,
+                  height: 140,
+                  child: Transform.scale(
+                    scale: 3,
+                    child: Lottie.asset(
+                      'assets/animations/scene.json',
+                      fit: BoxFit.contain,
                     ),
                   ),
                 ),
-
-                Positioned(
-                  top: screenHeight * 0.65,
-                  left: 0,
-                  right: 0,
-                  child: Center(
-                    child: RichText(
-                      text: TextSpan(
-                        children: [
-
-                          TextSpan(
-                            text: 'Lost it? ',
-                            style: GoogleFonts.dmSans(
-                              fontSize: 15,
-                              fontWeight: FontWeight.w700,
-                              color: Colors.black,
-                            ),
-                          ),
-
-                          TextSpan(
-                            text: 'Return it.',
-                            style: GoogleFonts.dmSerifDisplay(
-                              fontSize: 16,
-                              fontStyle: FontStyle.italic,
-                              color: AppColors.orange,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-
-                Positioned(
-                  bottom: screenHeight * 0.10,
-                  left: 0,
-                  right: 0,
-
-                  child: Center(
-                    child: ClipRect(
-                      child: SizedBox(
-                        width: 140,
-                        height: 100,
-
-                        child: Transform.scale(
-                          scale: 3.0,
-                          child: Lottie.asset(
-                            'assets/animations/scene.json',
-                            width: 140,
-                            height: 100,
-                            fit: BoxFit.contain,
-                            repeat: true,
-                            animate: true,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-
-                Positioned(
-                  bottom: screenHeight * 0.045,
-                  left: 0,
-                  right: 0,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-
-                      const Icon(
-                        Icons.lock_outline_rounded,
-                        size: 10,
-                        color: AppColors.grey,
-                      ),
-
-                      const SizedBox(width: 5),
-
-                      Text(
-                        'Privacy-first lost & found',
-                        style: GoogleFonts.dmSans(
-                          fontSize: 9,
-                          fontWeight: FontWeight.w500,
-                          color: AppColors.grey,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            );
-          },
+              ),
+              const SizedBox(height: 40),
+            ],
+          ),
         ),
       ),
     );
   }
-}
-
-
-class _FloatingCard extends StatelessWidget {
-
-  final String label;
-  final IconData icon;
-  final Color backgroundColor;
-  final Color labelColor;
-  final Color iconColor;
-  final double width;
-  final double height;
-
-  const _FloatingCard({
-    required this.label,
-    required this.icon,
-    required this.backgroundColor,
-    required this.labelColor,
-    required this.iconColor,
-    required this.width,
-    required this.height,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: width,
-      height: height,
-      padding: const EdgeInsets.all(12),
-
-      decoration: BoxDecoration(
-        color: backgroundColor,
-        borderRadius: BorderRadius.circular(19),
-
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.13),
-            blurRadius: 15,
-            offset: const Offset(0, 8),
-          ),
-        ],
-      ),
-
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+  Widget _orbit() {
+    return SizedBox(
+      width: 300,
+      height: 370,
+      child: Stack(
+        alignment: Alignment.center,
         children: [
-
+          _ring(200),
+          _ring(290),
           Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 9,
-              vertical: 4,
+            width: 136,
+            height: 136,
+            padding: const EdgeInsets.all(9),
+            decoration: const BoxDecoration(
+              color: AppColors.navy,
+              shape: BoxShape.circle,
             ),
-
-            decoration: BoxDecoration(
-              color: labelColor,
-              borderRadius: BorderRadius.circular(10),
-            ),
-
-            child: Text(
-              label,
-              style: GoogleFonts.dmSans(
-                fontSize: 10,
-                fontWeight: FontWeight.w900,
-                color: Colors.black,
+            child: ClipOval(
+              child: Image.asset(
+                'assets/images/returnit_logo.png',
+                fit: BoxFit.cover,
               ),
             ),
           ),
-
-          const Spacer(),
-
-          Center(
-            child: Icon(
-              icon,
-              color: iconColor,
-              size: 30,
-            ),
-          ),
-
-          const Spacer(),
+          _item(120, 6, const Color(0xFF24456B), Icons.wallet, Colors.white),
+          _item(20, 35, AppColors.green, Icons.shopping_bag_outlined),
+          _item(222, 55, Colors.black, Icons.key_outlined, Colors.white),
+          _item(6, 220, const Color(0xFFD9939A), Icons.headphones_outlined),
+          _item(214, 255, AppColors.orange, Icons.photo_camera_outlined),
+          _item(110, 296, AppColors.green, Icons.smartphone),
         ],
       ),
     );
   }
+  Widget _ring(double size) {
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        border: Border.all(color: const Color(0x18000000), width: 1.5),
+      ),
+    );
+  }
+  Widget _item(
+    double left,
+    double top,
+    Color color,
+    IconData icon, [
+    Color iconColor = Colors.black,
+  ]) {
+    return Positioned(
+      left: left,
+      top: top,
+      child: CircleAvatar(
+        radius: 31,
+        backgroundColor: color,
+        child: Icon(icon, size: 30, color: iconColor),
+      ),
+    );
+  }
 }
-

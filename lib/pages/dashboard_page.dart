@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:returnit/constants/app_colors.dart';
 import 'package:returnit/pages/screens/activity_screen.dart';
 import 'package:returnit/pages/screens/browse_screen.dart';
 import 'package:returnit/pages/screens/home_screen.dart';
 import 'package:returnit/pages/screens/profile_screen.dart';
 import 'package:returnit/pages/screens/report_screen.dart';
+import 'package:returnit/theme/app_colors.dart';
  
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});

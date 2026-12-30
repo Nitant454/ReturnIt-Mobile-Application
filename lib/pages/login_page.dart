@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:returnit/constants/app_colors.dart';
 import 'package:returnit/model/login_model.dart';
 import 'package:returnit/pages/dashboard_page.dart';
 import 'package:returnit/pages/signup_page.dart';
+import 'package:returnit/theme/app_colors.dart';
 import 'package:returnit/widgets/auth_header_widget.dart';
 import 'package:returnit/widgets/custom_text_field_widget.dart';
 import 'package:returnit/widgets/primary_button_widget.dart';

@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:returnit/constants/app_colors.dart';
 import 'package:returnit/model/onboarding_model.dart';
+import 'package:returnit/theme/app_colors.dart';
 import 'package:returnit/widgets/onboarding_illustration_widget.dart';
 
 // One onboarding screen: picture, title and description.

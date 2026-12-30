@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:returnit/constants/app_colors.dart';
 import 'package:returnit/model/report_model.dart';
+import 'package:returnit/theme/app_colors.dart';
  
 class JourneyCard extends StatelessWidget {
   final ReturnCaseModel data;
